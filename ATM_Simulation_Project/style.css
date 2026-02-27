@@ -1,0 +1,736 @@
+/* ============================================
+   ATM Simulation — Bright & Modern Stylesheet
+   ============================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6C63FF;
+    --primary-light: #A5A0FF;
+    --primary-dark: #4B44CC;
+    --accent: #FF6B9D;
+    --accent-light: #FF9EC0;
+    --success: #2ECC71;
+    --success-dark: #27AE60;
+    --danger: #FF4757;
+    --warning: #FFA502;
+    --bg-gradient-1: #667eea;
+    --bg-gradient-2: #764ba2;
+    --bg-gradient-3: #f093fb;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    --text-dark: #2D3436;
+    --text-mid: #636E72;
+    --text-light: #B2BEC3;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #0a1628, #112240, #1a365d, #0d2137, #162d50);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --- Floating bubbles background --- */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    width: 350px;
+    height: 350px;
+    background: #fff;
+    top: -80px;
+    right: -80px;
+    animation: float 8s ease-in-out infinite;
+}
+
+body::after {
+    width: 250px;
+    height: 250px;
+    background: #fff;
+    bottom: -60px;
+    left: -60px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+/* --- ATM Container --- */
+.atm-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Header --- */
+.atm-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    text-align: center;
+    padding: 24px 20px 20px;
+}
+
+.atm-logo {
+    font-size: 2.4rem;
+    margin-bottom: 4px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.atm-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* --- Screen Area --- */
+.atm-screen {
+    padding: 28px 24px;
+    min-height: 420px;
+    position: relative;
+}
+
+/* --- Screens --- */
+.screen {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.screen-icon {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.screen h2 {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.screen-subtitle {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+}
+
+/* --- PIN Dots --- */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid var(--primary-light);
+    background: transparent;
+    transition: var(--transition);
+}
+
+.dot.filled {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.15);
+}
+
+/* --- Keypad --- */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 260px;
+    margin: 0 auto 14px;
+}
+
+.key {
+    padding: 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: #F0EFFF;
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.key:hover {
+    background: var(--primary-light);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key-clear {
+    background: #FFF0F0;
+    color: var(--danger);
+}
+
+.key-clear:hover {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.25);
+}
+
+.key-enter {
+    background: #E8FFF0;
+    color: var(--success-dark);
+}
+
+.key-enter:hover {
+    background: var(--success);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.25);
+}
+
+/* --- Error & Hints --- */
+.error-msg {
+    text-align: center;
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-height: 20px;
+    margin: 6px 0;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+.hint-text {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* --- Menu Grid --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 12px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #F0EFFF 0%, #E8E6FF 100%);
+    color: var(--primary-dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-btn:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(108, 99, 255, 0.3);
+}
+
+.menu-btn:active {
+    transform: scale(0.97);
+}
+
+.menu-icon {
+    font-size: 1.6rem;
+}
+
+.menu-btn-exit {
+    background: linear-gradient(135deg, #FFF0F3 0%, #FFE0E6 100%);
+    color: var(--danger);
+}
+
+.menu-btn-exit:hover {
+    background: linear-gradient(135deg, var(--danger) 0%, #E83E4E 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(255, 71, 87, 0.3);
+}
+
+/* --- Balance Card --- */
+.balance-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.3);
+}
+
+.balance-label {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.balance-amount {
+    color: #fff;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* --- Input Group --- */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #F5F5FF;
+    border-radius: var(--radius-sm);
+    padding: 0 16px;
+    margin-bottom: 14px;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.input-group:focus-within {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+}
+
+.currency-symbol {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.amount-input {
+    flex: 1;
+    padding: 14px 0;
+    border: none;
+    background: transparent;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.amount-input::placeholder {
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+/* Hide number input spinners */
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.amount-input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* --- Quick Amount Buttons --- */
+.quick-amounts {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    flex: 1;
+    min-width: 70px;
+    padding: 10px 8px;
+    border: 2px solid #E8E6FF;
+    border-radius: var(--radius-xs);
+    background: #fff;
+    color: var(--primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quick-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* --- Action Buttons --- */
+.btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.action-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.action-btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+}
+
+.action-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 99, 255, 0.35);
+}
+
+.action-btn-secondary {
+    background: #F0EFFF;
+    color: var(--primary);
+}
+
+.action-btn-secondary:hover {
+    background: #E0DEFF;
+    transform: translateY(-1px);
+}
+
+.action-btn:not(.action-btn-primary):not(.action-btn-secondary) {
+    background: #F5F5F5;
+    color: var(--text-mid);
+}
+
+.action-btn:not(.action-btn-primary):not(.action-btn-secondary):hover {
+    background: #EBEBEB;
+    color: var(--text-dark);
+}
+
+/* --- Statement List --- */
+.statement-list {
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 12px 0;
+    padding-right: 4px;
+}
+
+.statement-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.statement-list::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 10px;
+}
+
+.statement-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: #F8F7FF;
+    border-radius: var(--radius-xs);
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+}
+
+.statement-item:hover {
+    background: #F0EFFF;
+    transform: translateX(3px);
+}
+
+.statement-item.deposit {
+    border-left-color: var(--success);
+}
+
+.statement-item.withdraw {
+    border-left-color: var(--danger);
+}
+
+.statement-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.statement-type {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+}
+
+.statement-date {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.statement-amount {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.statement-amount.credit {
+    color: var(--success);
+}
+
+.statement-amount.debit {
+    color: var(--danger);
+}
+
+.no-transactions {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    padding: 30px 0;
+}
+
+/* --- Change PIN --- */
+.change-pin-form {
+    margin-bottom: 8px;
+}
+
+.pin-input-group {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+}
+
+.pin-input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pin-input {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    outline: none;
+    letter-spacing: 8px;
+}
+
+.pin-input::placeholder {
+    color: var(--text-light);
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* --- Success Screen --- */
+.success-icon {
+    font-size: 3.5rem !important;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+    }
+
+    80% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-message {
+    text-align: center;
+    color: var(--text-mid);
+    font-size: 0.95rem;
+    margin: 16px 0 20px;
+    line-height: 1.5;
+}
+
+/* --- Footer --- */
+.atm-footer {
+    text-align: center;
+    padding: 14px 20px;
+    background: #F8F7FF;
+    border-top: 1px solid #EEECFF;
+}
+
+.atm-footer p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .atm-container {
+        border-radius: 18px;
+    }
+
+    .atm-screen {
+        padding: 20px 16px;
+    }
+
+    .balance-amount {
+        font-size: 1.8rem;
+    }
+
+    .menu-btn {
+        padding: 16px 10px;
+    }
+
+    .keypad {
+        max-width: 230px;
+    }
+
+    .key {
+        padding: 12px;
+        font-size: 1.05rem;
+    }
+}

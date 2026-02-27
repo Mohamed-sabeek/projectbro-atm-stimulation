@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Simulation</title>
+    <meta name="description"
+        content="A simple ATM machine simulation with deposit, withdraw, balance check, and mini statement features.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="atm-container">
+        <!-- Header -->
+        <div class="atm-header">
+            <div class="atm-logo">🏧</div>
+            <h1>QuickCash ATM</h1>
+        </div>
+
+        <!-- Screen Area -->
+        <div class="atm-screen">
+
+            <!-- 1. PIN Login Screen -->
+            <div class="screen active" id="screen-login">
+                <div class="screen-icon">🔐</div>
+                <h2>Welcome!</h2>
+                <p class="screen-subtitle">Enter your 4-digit PIN to continue</p>
+                <div class="pin-dots" id="pin-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="keypad">
+                    <button class="key" onclick="pressKey('1')">1</button>
+                    <button class="key" onclick="pressKey('2')">2</button>
+                    <button class="key" onclick="pressKey('3')">3</button>
+                    <button class="key" onclick="pressKey('4')">4</button>
+                    <button class="key" onclick="pressKey('5')">5</button>
+                    <button class="key" onclick="pressKey('6')">6</button>
+                    <button class="key" onclick="pressKey('7')">7</button>
+                    <button class="key" onclick="pressKey('8')">8</button>
+                    <button class="key" onclick="pressKey('9')">9</button>
+                    <button class="key key-clear" onclick="clearPin()">⌫</button>
+                    <button class="key" onclick="pressKey('0')">0</button>
+                    <button class="key key-enter" onclick="submitPin()">✓</button>
+                </div>
+                <p class="error-msg" id="login-error"></p>
+                <p class="hint-text">Default PIN: 1234</p>
+            </div>
+
+            <!-- 2. Main Menu Screen -->
+            <div class="screen" id="screen-menu">
+                <div class="screen-icon">👋</div>
+                <h2>Main Menu</h2>
+                <p class="screen-subtitle">Select a transaction</p>
+                <div class="menu-grid">
+                    <button class="menu-btn" onclick="showScreen('screen-balance')">
+                        <span class="menu-icon">💰</span>
+                        <span>Check Balance</span>
+                    </button>
+                    <button class="menu-btn" onclick="showScreen('screen-deposit')">
+                        <span class="menu-icon">📥</span>
+                        <span>Deposit</span>
+                    </button>
+                    <button class="menu-btn" onclick="showScreen('screen-withdraw')">
+                        <span class="menu-icon">📤</span>
+                        <span>Withdraw</span>
+                    </button>
+                    <button class="menu-btn" onclick="showScreen('screen-statement')">
+                        <span class="menu-icon">📋</span>
+                        <span>Mini Statement</span>
+                    </button>
+                    <button class="menu-btn" onclick="showScreen('screen-changepin')">
+                        <span class="menu-icon">🔑</span>
+                        <span>Change PIN</span>
+                    </button>
+                    <button class="menu-btn menu-btn-exit" onclick="logout()">
+                        <span class="menu-icon">🚪</span>
+                        <span>Exit</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Balance Screen -->
+            <div class="screen" id="screen-balance">
+                <div class="screen-icon">💰</div>
+                <h2>Account Balance</h2>
+                <div class="balance-card">
+                    <p class="balance-label">Available Balance</p>
+                    <p class="balance-amount" id="balance-display">₹10,000.00</p>
+                </div>
+                <button class="action-btn" onclick="showScreen('screen-menu')">← Back to Menu</button>
+            </div>
+
+            <!-- 4. Deposit Screen -->
+            <div class="screen" id="screen-deposit">
+                <div class="screen-icon">📥</div>
+                <h2>Deposit Money</h2>
+                <p class="screen-subtitle">Enter amount to deposit</p>
+                <div class="input-group">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="deposit-amount" placeholder="Enter amount" min="1" class="amount-input">
+                </div>
+                <div class="quick-amounts">
+                    <button class="quick-btn" onclick="setAmount('deposit-amount', 500)">₹500</button>
+                    <button class="quick-btn" onclick="setAmount('deposit-amount', 1000)">₹1,000</button>
+                    <button class="quick-btn" onclick="setAmount('deposit-amount', 2000)">₹2,000</button>
+                    <button class="quick-btn" onclick="setAmount('deposit-amount', 5000)">₹5,000</button>
+                </div>
+                <p class="error-msg" id="deposit-error"></p>
+                <div class="btn-row">
+                    <button class="action-btn action-btn-secondary" onclick="showScreen('screen-menu')">Cancel</button>
+                    <button class="action-btn action-btn-primary" onclick="doDeposit()">Deposit</button>
+                </div>
+            </div>
+
+            <!-- 5. Withdraw Screen -->
+            <div class="screen" id="screen-withdraw">
+                <div class="screen-icon">📤</div>
+                <h2>Withdraw Money</h2>
+                <p class="screen-subtitle">Enter amount to withdraw</p>
+                <div class="input-group">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="withdraw-amount" placeholder="Enter amount" min="1" class="amount-input">
+                </div>
+                <div class="quick-amounts">
+                    <button class="quick-btn" onclick="setAmount('withdraw-amount', 500)">₹500</button>
+                    <button class="quick-btn" onclick="setAmount('withdraw-amount', 1000)">₹1,000</button>
+                    <button class="quick-btn" onclick="setAmount('withdraw-amount', 2000)">₹2,000</button>
+                    <button class="quick-btn" onclick="setAmount('withdraw-amount', 5000)">₹5,000</button>
+                </div>
+                <p class="error-msg" id="withdraw-error"></p>
+                <div class="btn-row">
+                    <button class="action-btn action-btn-secondary" onclick="showScreen('screen-menu')">Cancel</button>
+                    <button class="action-btn action-btn-primary" onclick="doWithdraw()">Withdraw</button>
+                </div>
+            </div>
+
+            <!-- 6. Mini Statement Screen -->
+            <div class="screen" id="screen-statement">
+                <div class="screen-icon">📋</div>
+                <h2>Mini Statement</h2>
+                <p class="screen-subtitle">Last 5 transactions</p>
+                <div class="statement-list" id="statement-list">
+                    <p class="no-transactions">No transactions yet.</p>
+                </div>
+                <button class="action-btn" onclick="showScreen('screen-menu')">← Back to Menu</button>
+            </div>
+
+            <!-- 7. Change PIN Screen -->
+            <div class="screen" id="screen-changepin">
+                <div class="screen-icon">🔑</div>
+                <h2>Change PIN</h2>
+                <div class="change-pin-form">
+                    <div class="input-group pin-input-group">
+                        <label for="current-pin">Current PIN</label>
+                        <input type="password" id="current-pin" placeholder="Enter current PIN" maxlength="4"
+                            class="pin-input">
+                    </div>
+                    <div class="input-group pin-input-group">
+                        <label for="new-pin">New PIN</label>
+                        <input type="password" id="new-pin" placeholder="Enter new 4-digit PIN" maxlength="4"
+                            class="pin-input">
+                    </div>
+                    <div class="input-group pin-input-group">
+                        <label for="confirm-pin">Confirm New PIN</label>
+                        <input type="password" id="confirm-pin" placeholder="Re-enter new PIN" maxlength="4"
+                            class="pin-input">
+                    </div>
+                </div>
+                <p class="error-msg" id="changepin-error"></p>
+                <div class="btn-row">
+                    <button class="action-btn action-btn-secondary" onclick="showScreen('screen-menu')">Cancel</button>
+                    <button class="action-btn action-btn-primary" onclick="doChangePin()">Change PIN</button>
+                </div>
+            </div>
+
+            <!-- 8. Success Screen -->
+            <div class="screen" id="screen-success">
+                <div class="screen-icon success-icon">✅</div>
+                <h2 id="success-title">Success!</h2>
+                <p class="success-message" id="success-message">Transaction completed successfully.</p>
+                <button class="action-btn" onclick="showScreen('screen-menu')">← Back to Menu</button>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="atm-footer">
+            <p>© 2026 QuickCash ATM</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
